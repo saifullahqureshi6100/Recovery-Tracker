@@ -1,0 +1,10 @@
+{
+  "name": "Recovery Tracker",
+  "short_name": "Recovery",
+  "description": "Personal cashflow and debt recovery tracker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08121e",
+  "theme_color": "#09131f",
+  "icons": []
+}
