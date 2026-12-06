@@ -69,6 +69,60 @@ body{background:radial-gradient(ellipse at 8% 0%,#eee9ff 0,transparent 38%),radi
 .debt-card{border-left:3px solid #9879e9}
 .tablet-capsule{box-shadow:0 4px 8px #5e4d9220}
 @media(prefers-color-scheme:dark){/* Keep the finance dashboard intentionally light, matching the reference */}
+
+/* === Coffer-inspired reference dashboard: clean white + lavender finance UI === */
+:root{--bg:#f7f7fc;--panel:#fff;--panel2:#f3f1fb;--line:#e9e6f2;--text:#29263d;--muted:#8c899f;--mint:#39ae8b;--blue:#7895ee;--violet:#8065df;--amber:#d99a3d;--red:#d9657e;--shadow:0 12px 34px rgba(55,43,100,.08)}
+html,body{background:#f7f7fc!important;color:var(--text)!important}
+body{background:radial-gradient(ellipse at 88% 0%,#f0eaff 0,transparent 32%),linear-gradient(135deg,#fbfbff,#f4f2fb 55%,#faf9ff)!important}
+.app{max-width:1480px;padding:24px 28px 100px 260px}
+.top{margin-bottom:22px;padding:0 4px}
+.brand{gap:13px}.logo{background:linear-gradient(145deg,#8d78e9,#b6a6f6);color:#fff;box-shadow:0 8px 22px #8a75dd35}
+.brand h1{color:#28253c;font-size:21px}.brand p{color:#9692a8}
+.pill{background:#f1eeff;border:1px solid #e5defb;color:#6d59bc}
+.tabs{position:fixed;z-index:15;left:18px;top:112px;bottom:20px;width:218px;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:15px 12px;background:#fff;border:1px solid #ece9f5;border-radius:22px;box-shadow:0 12px 34px #30215e10;overflow-y:auto}
+.tab{width:100%;text-align:left;white-space:normal;border:0;border-radius:12px;background:transparent;color:#77748b;padding:12px 14px;font-weight:600}
+.tab:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c7c1d9;margin:0 12px 1px 0}
+.tab.active{background:linear-gradient(110deg,#8068e8,#a28cf1);color:#fff;box-shadow:0 7px 17px #8c77e533}
+.tab.active:before{background:#fff}
+.card,.metric{background:#fff!important;border:1px solid #ebe8f3!important;border-radius:19px;box-shadow:0 9px 26px rgba(55,43,100,.055)!important;color:#29263d}
+.card:hover,.metric:hover{box-shadow:0 15px 32px rgba(55,43,100,.11)!important;transform:translateY(-1px);transition:transform .2s,box-shadow .2s}
+.balance{background:linear-gradient(125deg,#fff,#f0edff 65%,#faf7ff)!important;border-color:#e6e0f7!important}
+.balance:after{border-color:#9a87e522;box-shadow:0 0 0 24px #9a87e511,0 0 0 48px #9a87e508}
+.balance .amount{color:#302652}.balance .sub{color:#817b99}
+.plan{background:linear-gradient(145deg,#f1eeff,#eef2ff)!important}
+.plan h2{color:#322a55}.plan p{color:#817d96}
+.eyebrow,.muted,.metric small,.sub{color:#89859e}
+.amount,.metric .value{color:#302b50}
+.metric{background:linear-gradient(145deg,#fff,#faf9ff)!important}
+.metric .tag{color:#6e5cc1}
+.row{border-bottom-color:#f0edf6;color:#38334f}
+.row small{color:#918da4}
+.check{background:#faf9ff;border-bottom-color:#eeeaf6;color:#39344e}
+.tabs .tab.active{color:#fff}
+.btn{background:linear-gradient(120deg,#8068e8,#a28cf1);color:#fff;box-shadow:0 5px 13px #8872dc2c}
+.btn.secondary{background:#f0edff;color:#6653b3;border:1px solid #e2dcf7}
+.btn.ghost{background:#faf9ff;color:#77718f;border:1px solid #e9e5f2}
+.btn.danger{background:#fff0f3;color:#a83e59;border:1px solid #f5d5df}
+.field label{color:#85809a}
+.field input,.field select{background:#fff;border:1px solid #e6e1f0;color:#302b4b}
+.field input:focus{border-color:#947fe9}
+.bar{background:#eeeaf6}
+.notice{background:#f5f2ff;border:1px solid #e8e1fb;color:#69627f}
+.debt-card{border-left:3px solid #9a82e9!important}
+.empty{color:#918da4}
+.navbottom{background:#ffffffed;border-top:1px solid #ebe7f3;backdrop-filter:blur(18px)}
+.navbottom button{color:#8b86a0}.navbottom button.active{color:#8068e8}
+@media(max-width:760px){
+ .app{padding:16px 14px 95px;max-width:100%}
+ .top{margin-bottom:15px}
+ .tabs{position:sticky;top:0;bottom:auto;left:auto;width:auto;max-height:none;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;padding:8px;margin:0 -2px 15px;border-radius:16px}
+ .tab{width:auto;flex:0 0 auto;text-align:center;padding:9px 13px;font-size:12px}
+ .tab:before{display:none}
+ .hero{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .split{grid-template-columns:1fr}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{padding:13px}.metric .value{font-size:18px}.card{padding:16px}}
 </style></head><body><main class="app">
 <header class="top"><div class="brand"><div class="logo">↗</div><div><h1>Recovery Tracker</h1><p>Personal cashflow command centre</p></div></div><span class="pill" id="todayLabel">29 Nov 2026</span></header>
 <div class="tabs" id="tabs"><button class="tab active" data-view="home">Overview</button><button class="tab" data-view="expenses">Daily expenses</button><button class="tab" data-view="debts">Debt details</button><button class="tab" data-view="schedule">Repayment schedule</button><button class="tab" data-view="insights">Insights</button><button class="tab" data-view="analytics">Analytics</button><button class="tab" data-view="plan">Daily plan</button><button class="tab" data-view="tablets">Tablets</button><button class="tab" data-view="settings">Settings</button></div>
