@@ -123,6 +123,38 @@ body{background:radial-gradient(ellipse at 88% 0%,#f0eaff 0,transparent 32%),lin
  .split{grid-template-columns:1fr}
 }
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{padding:13px}.metric .value{font-size:18px}.card{padding:16px}}
+
+/* Premium lavender finance theme + reliable tab navigation */
+:root{--bg:#f6f5fb;--panel:#fff;--panel2:#f2effb;--line:#e8e4f2;--text:#29253f;--muted:#89849f;--mint:#55bfa4;--blue:#7298f5;--violet:#8669e8;--amber:#e7ad55;--red:#df7189;--shadow:0 14px 36px rgba(61,45,111,.09)}
+html,body{background:#f7f6fc!important;color:#29253f!important}
+body{background:radial-gradient(ellipse at 12% 0%,#eae5ff 0,transparent 34%),radial-gradient(ellipse at 92% 8%,#f7e9ff 0,transparent 30%),linear-gradient(135deg,#fbfaff,#f3f1fa)!important}
+.app{max-width:1320px}
+.tabs{background:#ffffffed!important;border:1px solid #ebe7f4;border-radius:17px;padding:9px;box-shadow:0 8px 26px #493b7510;z-index:50;overscroll-behavior-x:contain}
+.tab{background:#f8f7fc!important;color:#77718f!important;border:1px solid #eeeaf5!important;border-radius:12px!important;padding:10px 14px!important;font-weight:650}
+.tab.active{background:linear-gradient(120deg,#8066e5,#a18bf0)!important;color:#fff!important;border-color:#8066e5!important;box-shadow:0 7px 17px #866de744}
+.view{display:none!important}.view.active{display:block!important;animation:fadeIn .22s ease both}
+@keyframes fadeIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.card,.metric{background:linear-gradient(145deg,#fff,#fbfaff)!important;color:#302b49!important;border:1px solid #eae6f3!important;border-radius:21px!important;box-shadow:0 12px 30px rgba(62,48,112,.075)!important}
+.card:hover,.metric:hover{box-shadow:0 16px 36px rgba(62,48,112,.12)!important;transform:translateY(-1px);transition:.2s}
+.balance{background:linear-gradient(130deg,#fff,#eee9ff 62%,#f9f5ff)!important}
+.plan{background:linear-gradient(135deg,#f0ebff,#eaf0ff)!important}
+.eyebrow,.muted,.sub,.metric small,.row small{color:#8b86a0!important}
+.amount,.metric .value,.money{color:#332b57!important}
+.pill{background:#f0ecff!important;color:#6c56bd!important;border:1px solid #e4dcfb!important}
+.btn{background:linear-gradient(120deg,#8066e5,#a18bf0)!important;color:#fff!important;border:0!important;box-shadow:0 6px 14px #8066e52c!important}
+.btn.secondary,.btn.ghost{background:#f2efff!important;color:#6753b7!important;border:1px solid #e4def7!important}
+.field input,.field select{background:#fff!important;color:#302b49!important;border:1px solid #e6e1f0!important;border-radius:12px!important}
+.notice{background:#f5f1ff!important;color:#6c6484!important;border-color:#e8e0fb!important}
+.row{border-color:#f0edf6!important}
+.bar{background:#ece8f4!important;border-radius:30px;overflow:hidden}.bar span{background:linear-gradient(90deg,#58c9ac,#7c9af4,#9a7be9)!important;border-radius:30px}
+.ring{background:conic-gradient(#62c7b0 var(--pct),#8a70e8 0)!important;box-shadow:0 6px 20px #856be633}
+.ring:before{background:#fff!important;color:#5d4a9c!important}
+.tablet-capsule{background:linear-gradient(135deg,#c9b8ff,#8b71e8)!important;box-shadow:0 4px 10px #8b71e833!important}
+.navbottom{background:#ffffffed!important;border-color:#eae6f3!important;backdrop-filter:blur(18px);z-index:60}
+.navbottom button{color:#89839e!important}.navbottom button.active{color:#8066e5!important}
+#analyticsBars>div>div{background:linear-gradient(180deg,#5fd5bf,#7198f5 55%,#a17bec)!important;box-shadow:0 8px 18px #8068df33!important;border-radius:10px 10px 3px 3px!important}
+#analyticsHealth .bar span{background:linear-gradient(90deg,#55c7a8,#8d72e9)!important}
+@media(max-width:700px){.tabs{position:sticky;top:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}.tab{flex:0 0 auto}.app{padding-top:12px}}
 </style></head><body><main class="app">
 <header class="top"><div class="brand"><div class="logo">↗</div><div><h1>Recovery Tracker</h1><p>Personal cashflow command centre</p></div></div><span class="pill" id="todayLabel">29 Nov 2026</span></header>
 <div class="tabs" id="tabs"><button class="tab active" data-view="home">Overview</button><button class="tab" data-view="expenses">Daily expenses</button><button class="tab" data-view="debts">Debt details</button><button class="tab" data-view="schedule">Repayment schedule</button><button class="tab" data-view="insights">Insights</button><button class="tab" data-view="analytics">Analytics</button><button class="tab" data-view="plan">Daily plan</button><button class="tab" data-view="tablets">Tablets</button><button class="tab" data-view="settings">Settings</button></div>
@@ -170,8 +202,8 @@ body{background:radial-gradient(ellipse at 88% 0%,#f0eaff 0,transparent 32%),lin
 const KEY='recovery-tracker-v1';const defaults={balance:20000,salary:59000,rent:20000,fees:10000,emergency:5000,weekly:5000,daily:420,food:400,debt:21500,rate:5,tabletStartDate:'2027-03-03',tabletCostForSeven:600,tabletActual:{},expenses:[],checks:{},payments:[{name:'EasyCash payment',amount:500,date:'Previously paid',note:'Already reflected in current balance'},{name:'EasyCash payment',amount:3000,date:'Previously paid',note:'Already reflected in current balance'},{name:'Other loan payment',amount:3000,date:'Previously paid',note:'Already reflected in current balance'}]};
 let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){data={...defaults}};if(!data.migrations||!data.migrations.balance20000){data.balance=20000;data.migrations={...(data.migrations||{}),balance20000:true};localStorage.setItem(KEY,JSON.stringify(data));}if(!data.balanceMigratedTo20k){data.balance=20000;data.rent=0;data.balanceMigratedTo20k=true;localStorage.setItem(KEY,JSON.stringify(data));}if(data.tabletStartDate==='2026-11-29'||!data.tabletStartDate)data.tabletStartDate='2027-03-03';data.tabletCostForSeven=data.tabletCostForSeven||600;data.tabletActual=data.tabletActual||{};data.expenses=data.expenses||[];data.checks=data.checks||{};data.payments=data.payments||defaults.payments;
 const money=n=>'Rs. '+Math.round(Number(n)||0).toLocaleString('en-PK');const today=()=>{let n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-PK',{day:'2-digit',month:'short',year:'numeric'});function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-view]').forEach(x=>x.addEventListener('click',()=>showView(x.dataset.view)));
+function showView(v){var target=document.getElementById(v);if(!target||!target.classList.contains('view')){toast('This section is unavailable');return}document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x===target)});document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-view')===v)});if(v==='schedule')renderSchedule();if(v==='insights')renderInsights();if(v==='analytics')renderAnalytics();if(v==='plan'||v==='tablets')renderPlanAndTablet();window.scrollTo({top:0,behavior:'instant'});}
+document.querySelectorAll('[data-view]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();showView(x.getAttribute('data-view'))})});document.addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(b){e.preventDefault();showView(b.getAttribute('data-view'))}});
 function reserve(){return (+data.rent||0)+(+data.fees||0)+(+data.emergency||0)}
 function saveTabletActual(v){if(v==='')return;data.tabletActual=data.tabletActual||{};data.tabletActual[today()]=Number(v);save();toast('Today’s intake saved')}
 function tabletPlan(){let start=new Date((data.tabletStartDate||today())+'T12:00:00'),now=new Date(today()+'T12:00:00');let days=Math.max(0,Math.floor((now-start)/86400000));let week=Math.floor(days/7)+1;let count=Math.max(1,7-Math.floor(days/7));let cost=Math.round((Number(data.tabletCostForSeven)||600)*count/7);return {week,count,cost}}
